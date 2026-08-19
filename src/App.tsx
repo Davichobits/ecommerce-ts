@@ -1,18 +1,16 @@
-import { NavBar } from './components/nav-bar'
+import { NavBarContainer } from './components/nav-bar/nav-bar-container'
 
 function App() {
   
   return (
-    <main className='min-h-screen relative'>
+    <main className='min-h-screen relative max-w-7xl m-auto'>
 
-      <NavBar />
+      <NavBarContainer />
 
-      <div className='p-4'>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. <a className='text-red-500 cursor-pointer' href="">Google</a> Doloribus dignissimos fuga laboriosam necessitatibus quod veniam quam, odit aperiam placeat ratione commodi dolorum. Exercitationem, hic. Quaerat ducimus fugiat hic tenetur assumenda?</p>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloribus dignissimos fuga laboriosam necessitatibus quod veniam quam, odit aperiam placeat ratione commodi dolorum. Exercitationem, hic. Quaerat ducimus fugiat hic tenetur assumenda?</p>
-        
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloribus dignissimos fuga laboriosam necessitatibus quod veniam quam, odit aperiam placeat ratione commodi dolorum. Exercitationem, hic. Quaerat ducimus fugiat hic tenetur assumenda?</p>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloribus dignissimos fuga laboriosam necessitatibus quod veniam quam, odit aperiam placeat ratione commodi dolorum. Exercitationem, hic. Quaerat ducimus fugiat hic tenetur assumenda?</p>
+      <hr className='hidden md:block text-Grayish-blue mt-6 mx-4' />
+
+      <div className='my-4'>
+        <img src="/src/assets/images/image-product-1.jpg" alt="product-1" />
       </div>
     </main>
   )
