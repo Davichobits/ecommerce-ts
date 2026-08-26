@@ -1,4 +1,6 @@
 import { NavBarContainer } from './components/nav-bar/nav-bar-container'
+import { ProductGallery } from './components/product-gallery/product-gallery'
+import { ProductDescription } from './components/product-description/product-description'
 
 function App() {
   
@@ -9,9 +11,9 @@ function App() {
 
       <hr className='hidden md:block text-Grayish-blue mt-6 mx-4' />
 
-      <div className='my-4'>
-        <img src="/src/assets/images/image-product-1.jpg" alt="product-1" />
-      </div>
+      <ProductGallery />
+      <ProductDescription />
+
     </main>
   )
 }

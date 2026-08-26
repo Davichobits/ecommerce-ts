@@ -12,7 +12,7 @@ export const NavBarContainer = () => {
       {/* overlay */}
       <div
         onClick={() => setIsOpen(false)}
-        className={`${isOpen ? 'bg-Black/30' : 'pointer-events-none'} w-full h-screen absolute top-0  md:hidden`}
+        className={`${isOpen ? 'bg-Black/30' : 'pointer-events-none'} w-full h-screen absolute z-20 top-0  md:hidden`}
       ></div>
 
       <div className='p-4 flex items-center justify-between'>
@@ -21,7 +21,7 @@ export const NavBarContainer = () => {
           <div>
             <NavBarTabletDesktop />
             {isOpen ? (
-              <nav className='bg-White p-4 h-screen absolute inset-0 w-75 md:hidden'>
+              <nav className='bg-White p-4 h-screen absolute inset-0 w-75 md:hidden z-20'>
                 {/* boton cerrar */}
                 <div className='mb-10'>
                   <IconClose handleClic={() => setIsOpen(false)} />
