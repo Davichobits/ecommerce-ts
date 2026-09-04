@@ -1,10 +1,10 @@
-import { products } from '../../mock/products';
+import { products } from '../../../mock/products';
 
 export const ProductDescription = () => {
   const { name, description, brand, discount, price } = products[0];
 
   return (
-    <div className='px-4'>
+    <div>
       <p className='text-Dark-grayish-blue font-bold mb-4 uppercase'>{brand}</p>
 
       <h1 className='font-bold text-[28px] leading-8 mb-4'>{name}</h1>

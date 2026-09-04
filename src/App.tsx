@@ -1,6 +1,5 @@
 import { NavBarContainer } from './components/nav-bar/nav-bar-container'
-import { ProductGallery } from './components/product-gallery/product-gallery'
-import { ProductDescription } from './components/product-description/product-description'
+import { ProductDetailsPage }  from './components/pages/product-details-page/product-detail-page'
 
 function App() {
   
@@ -11,8 +10,7 @@ function App() {
 
       <hr className='hidden md:block text-Grayish-blue mt-6 mx-4' />
 
-      <ProductGallery />
-      <ProductDescription />
+      <ProductDetailsPage />
 
     </main>
   )

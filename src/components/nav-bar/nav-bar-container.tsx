@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { IconClose } from '../icons/icon-close';
 import { IconMenu } from '../icons/icon-menu';
 import { NavBarTabletDesktop } from './nav-bar-tablet-desktop';
@@ -7,12 +7,28 @@ import { NavBarMobile } from './nav-bar-mobile';
 export const NavBarContainer = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const preventDefault = (event: WheelEvent | TouchEvent) => {
+      event.preventDefault();
+    };
+
+    window.addEventListener('wheel', preventDefault, { passive: false });
+    window.addEventListener('touchmove', preventDefault, { passive: false });
+
+    return () => {
+      window.removeEventListener('wheel', preventDefault);
+      window.removeEventListener('touchmove', preventDefault);
+    };
+  }, [isOpen])
+
   return (
     <>
       {/* overlay */}
       <div
         onClick={() => setIsOpen(false)}
-        className={`${isOpen ? 'bg-Black/30' : 'pointer-events-none'} w-full h-screen absolute z-20 top-0  md:hidden`}
+        className={`${isOpen ? 'bg-Black/50' : 'pointer-events-none'} w-full min-h-screen absolute z-20 top-0 bottom-0  md:hidden`}
       ></div>
 
       <div className='p-4 flex items-center justify-between'>
@@ -21,7 +37,7 @@ export const NavBarContainer = () => {
           <div>
             <NavBarTabletDesktop />
             {isOpen ? (
-              <nav className='bg-White p-4 h-screen absolute inset-0 w-75 md:hidden z-20'>
+              <nav className='bg-White p-4 min-h-screen absolute inset-0 w-60 md:hidden z-20'>
                 {/* boton cerrar */}
                 <div className='mb-10'>
                   <IconClose handleClic={() => setIsOpen(false)} />
